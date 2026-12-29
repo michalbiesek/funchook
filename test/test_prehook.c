@@ -116,6 +116,7 @@ static long (*long_args_func)(long arg1, long arg2, long arg3, long arg4, long a
 long long_args_in_prehook[10];
 static void long_args_prehook(funchook_info_t *info)
 {
+    (void)info;
     for (int i = 0; i < 10; i++) {
 #if defined __x86_64__ || defined _M_AMD64 || defined __aarch64__ || defined _M_ARM64
 #if defined __aarch64__ || defined _M_ARM64
@@ -178,6 +179,7 @@ static double (*double_args_func)(double arg1, double arg2, double arg3, double 
 double double_args_in_prehook[10];
 static void double_args_prehook(funchook_info_t *info)
 {
+    (void)info;
     for (int i = 0; i < 10; i++) {
 #if defined __x86_64__ || defined _M_AMD64 || defined __aarch64__ || defined _M_ARM64
 #if defined __aarch64__ || defined _M_ARM64
@@ -252,6 +254,7 @@ static DECL_DUMP_BUF(mixed_args_in_target);
 
 static void mixed_args_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(mixed_args_in_prehook, PADDING_BYTE, sizeof(mixed_args_in_prehook));
 #if defined __x86_64__ && !defined _WIN32
     mixed_args_in_prehook[0].u8 = *(uint8_t*)funchook_arg_get_int_reg_addr(info->arg_handle, 1);
@@ -467,6 +470,7 @@ DECL_DUMP_BUF(fastcall_args_in_target3);
 
 static void fastcall_llld_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
 #if (defined __x86_64__ && !defined _WIN32) || defined __aarch64__ || defined _M_ARM64
     fastcall_args_in_prehook.l1 = *(long*)funchook_arg_get_int_reg_addr(info->arg_handle, 0);
@@ -491,6 +495,7 @@ static void fastcall_llld_prehook(funchook_info_t *info)
 }
 static void fastcall_lldl_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
 #if (defined __x86_64__ && !defined _WIN32) || defined __aarch64__ || defined _M_ARM64
     fastcall_args_in_prehook.l1 = *(long*)funchook_arg_get_int_reg_addr(info->arg_handle, 0);
@@ -515,6 +520,7 @@ static void fastcall_lldl_prehook(funchook_info_t *info)
 }
 static void fastcall_ldll_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
 #if (defined __x86_64__ && !defined _WIN32) || defined __aarch64__ || defined _M_ARM64
     fastcall_args_in_prehook.l1 = *(long*)funchook_arg_get_int_reg_addr(info->arg_handle, 0);
@@ -539,6 +545,7 @@ static void fastcall_ldll_prehook(funchook_info_t *info)
 }
 static void fastcall_dlll_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
 #if (defined __x86_64__ && !defined _WIN32) || defined __aarch64__ || defined _M_ARM64
     fastcall_args_in_prehook.l1 = *(long*)funchook_arg_get_int_reg_addr(info->arg_handle, 0);
@@ -563,6 +570,7 @@ static void fastcall_dlll_prehook(funchook_info_t *info)
 }
 static void fastcall_pass_struct_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
     memset(&fastcall_args_in_prehook2, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
     memset(&fastcall_args_in_prehook3, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
@@ -592,6 +600,7 @@ static void fastcall_pass_struct_prehook(funchook_info_t *info)
 }
 static void fastcall_ret_struct_prehook(funchook_info_t *info)
 {
+    (void)info;
     memset(&fastcall_args_in_prehook, PADDING_BYTE, sizeof(fastcall_args_in_prehook));
 #if defined(__x86_64__) && !defined(_WIN32)
     // System V AMD64 ABI (Linux x86_64 and macOS x86_64)
