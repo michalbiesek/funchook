@@ -103,6 +103,10 @@ void funchook_disasm_log_instruction(funchook_disasm_t *disasm, const funchook_i
 funchook_insn_info_t funchook_disasm_arm64_insn_info(funchook_disasm_t *disasm, const funchook_insn_t *insn);
 #endif
 
+#if defined(CPU_RISCV64)
+funchook_insn_info_t funchook_disasm_riscv64_insn_info(funchook_disasm_t *disasm, const funchook_insn_t *insn);
+#endif
+
 #if defined(CPU_X86) || defined(CPU_X86_64)
 /* RIP-relative address information */
 typedef struct {

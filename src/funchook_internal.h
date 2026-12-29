@@ -86,14 +86,18 @@
 #define CPU_64BIT
 #endif
 
-#if defined _M_IX86 || defined __i686__ || defined __i386__
-#define CPU_X86
+#if defined __riscv && __riscv_xlen == 64
+#define CPU_RISCV64
+#define CPU_64BIT
 #endif
 
 #include "template.inc"
 
 #if defined(CPU_ARM64)
 #include "arch_arm64.h"
+#endif
+#if defined(CPU_RISCV64)
+#include "arch_riscv64.h"
 #endif
 #if defined(CPU_X86) || defined(CPU_X86_64)
 #include "arch_x86.h"

@@ -50,6 +50,11 @@
 #define CS_MODE CS_MODE_32
 #endif
 
+#ifdef CPU_RISCV64
+#define CS_ARCH CS_ARCH_RISCV
+#define CS_MODE CS_MODE_64
+#endif
+
 #define LOG_DETAIL 0
 
 #define HEX(x) ((x) < 10 ? (x) + '0' : (x) - 10 + 'A')
@@ -360,5 +365,77 @@ void funchook_disasm_x86_rip_relative(funchook_disasm_t *disasm, const funchook_
             }
         }
     }
-}
+    }
 #endif /* defined(CPU_X86) || defined(CPU_X86_64) */
+
+#if defined(CPU_RISCV64)
+// Check only registers in FUNCHOOK_RISCV64_CORRUPTIBLE_REGS
+static uint32_t cs2funchook_reg(uint16_t reg)
+{
+    switch (reg) {
+    case RISCV_REG_T0:
+    case RISCV_REG_T1:
+    case RISCV_REG_T2:
+    case RISCV_REG_T3:
+    case RISCV_REG_T4:
+    case RISCV_REG_T5:
+    case RISCV_REG_T6:
+        return 1u << (reg - RISCV_REG_T0);
+    default:
+        return 0;
+    }
+}
+
+funchook_insn_info_t funchook_disasm_riscv64_insn_info(funchook_disasm_t *disasm, const funchook_insn_t *insn)
+{
+    const cs_detail *detail = insn->detail;
+    funchook_insn_info_t info = {0,};
+    cs_regs rregs, wregs;
+    uint8_t rregs_cnt, wregs_cnt, i;
+
+    switch (insn->id) {
+    case RISCV_INS_AUIPC:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_AUIPC;
+        break;
+    case RISCV_INS_JAL:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_JAL;
+        break;
+    case RISCV_INS_JALR:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_JALR;
+        break;
+    case RISCV_INS_BEQ:
+    case RISCV_INS_BNE:
+    case RISCV_INS_BLT:
+    case RISCV_INS_BGE:
+    case RISCV_INS_BLTU:
+    case RISCV_INS_BGEU:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_BRANCH;
+        break;
+    case RISCV_INS_LB:
+    case RISCV_INS_LH:
+    case RISCV_INS_LW:
+    case RISCV_INS_LBU:
+    case RISCV_INS_LHU:
+    case RISCV_INS_LWU:
+    case RISCV_INS_LD:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_LOAD;
+        break;
+    case RISCV_INS_SB:
+    case RISCV_INS_SH:
+    case RISCV_INS_SW:
+    case RISCV_INS_SD:
+        info.insn_id = FUNCHOOK_RISCV64_INSN_STORE;
+        break;
+    }
+
+    if (!cs_regs_access(disasm->handle, insn, rregs, &rregs_cnt, wregs, &wregs_cnt)) {
+        for (i = 0; i < rregs_cnt; i++) {
+            info.regs |= cs2funchook_reg(rregs[i]);
+        }
+        for (i = 0; i < wregs_cnt; i++) {
+            info.regs |= cs2funchook_reg(wregs[i]);
+        }
+    }
+    return info;
+}
+#endif /* defined(CPU_RISCV64) */

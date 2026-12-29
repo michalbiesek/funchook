@@ -49,4 +49,23 @@
 #define TRANSIT_HOOK_CALLER_ADDR 0x4
 #define TRANSIT_CODE_SIZE 0x6
 
+#elif defined(CPU_RISCV64)
+
+// RISC-V 64-bit
+#define TRANSIT_CODE_TEMPLATE { \
+  /* 0000000000000000 <transit>: */ \
+  /*    0: */ 0x00000017,                         /* auipc t0, 0 */ \
+  /*    4: */ 0xFFCA00B3,                         /* addi t0, t0, -4 */ \
+  /*    8: */ 0x000001D7,                         /* auipc t1, 0 */ \
+  /*    c: */ 0x100C00D3,                         /* addi t1, t1, 16 */ \
+  /*   10: */ 0x000C31C3,                         /* ld t1, 0(t1) */ \
+  /*   14: */ 0x000C0067,                         /* jalr x0, 0(t1) */ \
+  /*   18: */ 0x00000013,                         /* nop */ \
+  /* 000000000000001c <hook_caller_addr>: */ \
+  /*   1c: */ 0x00000013,                         /* nop (placeholder, patched) */ \
+  /*   20: */ 0x00000013,                          /* nop (placeholder, patched) */ \
+}
+#define TRANSIT_HOOK_CALLER_ADDR 7
+#define TRANSIT_CODE_SIZE 9
+
 #endif

@@ -208,6 +208,10 @@ if (FUNCHOOK_CPU STREQUAL "arm64")
   endif ()
 endif ()
 
+if (FUNCHOOK_CPU STREQUAL "riscv64")
+  set(FUNCHOOK_SOURCES ${FUNCHOOK_SOURCES} src/prehook-riscv64-gas.S)
+endif ()
+
 set(FUNCHOOK_PROPERTIES
     OUTPUT_NAME funchook
     VERSION ${PROJECT_VERSION}
