@@ -3,7 +3,7 @@
 #define funchook_hook_caller _funchook_hook_caller
 #endif
 
-	.riscv rv64gc
+	.arch riscv64
 	.text
 	.align 2
 	.globl	funchook_hook_caller_asm

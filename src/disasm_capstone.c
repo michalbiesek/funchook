@@ -388,7 +388,6 @@ static uint32_t cs2funchook_reg(uint16_t reg)
 
 funchook_insn_info_t funchook_disasm_riscv64_insn_info(funchook_disasm_t *disasm, const funchook_insn_t *insn)
 {
-    const cs_detail *detail = insn->detail;
     funchook_insn_info_t info = {0,};
     cs_regs rregs, wregs;
     uint8_t rregs_cnt, wregs_cnt, i;
